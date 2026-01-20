@@ -1,2 +1,9 @@
 **/*.xlsx
+**/*.csv
+**/*.jsonl
+**/*.md
+**/*.txt
 .idea/
+**/__pycache__
+.DS_Store
+**/expanded_parts_memo.json

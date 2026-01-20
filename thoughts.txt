@@ -1,0 +1,146 @@
+Additionally, can we also modify the code so we can see in the detailed report where things are single-celled open-close blocks, and also whether the border was dashed or solid?
+
+Also, let's add another column to the detailed report to indicate a flag of sorts that require taking a look, something like potentiallyAmbiguous (just populate the true cells). Anytime where there are single-celled open-close blocks, it should set it to true, and otherwise just leave it empty.
+
+
+       485      NON_MEMBER                      False                              0K011-26115F                 itsOwnGroup
+       486      NON_MEMBER                      False                              0K011-26117C                 itsOwnGroup
+       487     GROUP_START    C_487              True             C                 0K011-26151                 0K011-26151
+       488       GROUP_END    C_487              True             C                 0K011-26151                 0K011-26151
+       489     GROUP_START    C_489              True             C                0K011-26154A                0K011-26154A
+       490    GROUP_MEMBER    C_489              True             C                0K011-26154A                0K011-26154A
+       491       GROUP_END    C_489              True             C                0K011-26154A                0K011-26154A
+       492 GROUP_START_END    C_492              True             C                 0K011-26155                 0K011-26155
+       493     GROUP_START    C_493              True             C                 0K011-26157                 0K011-26157
+       494       GROUP_END    C_493              True             C                 0K011-26157                 0K011-26157
+       495 GROUP_START_END    C_492              True             C                0K011-26158D                 0K011-26155
+       496      NON_MEMBER                      False                              0K011-26251B                 itsOwnGroup
+       497      NON_MEMBER                      False                               0K011-2638Z                 itsOwnGroup
+
+
+      1730     GROUP_START   C_1730              True             C                 0K201-11312                 0K201-11312         thin
+      1731    GROUP_MEMBER   C_1730              True             C                 0K201-11312                 0K201-11312         thin
+      1732    GROUP_MEMBER   C_1730              True             C                 0K201-11312                 0K201-11312         thin
+      1733    GROUP_MEMBER   C_1730              True             C                 0K201-11312                 0K201-11312         thin
+      1734      NON_MEMBER   C_1730             False             C                 0K201-11317                 itsOwnGroup         None
+      1735      NON_MEMBER   C_1730             False             C                 0K201-11502                 itsOwnGroup         None
+      1736      NON_MEMBER   C_1730             False             C                 0K201-11502                 itsOwnGroup         None
+      1737      NON_MEMBER   C_1730             False             C                 0K201-15171                 itsOwnGroup         None
+      1738      NON_MEMBER   C_1730             False             C                0K201-15171A                 itsOwnGroup         None
+      1739      NON_MEMBER   C_1730             False             C                0K201-15171A                 itsOwnGroup         None
+      1740      NON_MEMBER   C_1730             False             C                0K201-15171A                 itsOwnGroup         None
+      1741      NON_MEMBER   C_1730             False             C                 0K201-16510                 itsOwnGroup         None
+      1742      NON_MEMBER   C_1730             False             C                 0K201-26139                 itsOwnGroup         None
+      1743      NON_MEMBER   C_1730             False             C                0K201-26251B                 itsOwnGroup         None
+      1744      NON_MEMBER   C_1730             False             C                0K201-26251B                 itsOwnGroup         None
+      1745      NON_MEMBER   C_1730             False             C                0K201-26610A                 itsOwnGroup         None
+      1746      NON_MEMBER   C_1730             False             C                0K201-26610A                 itsOwnGroup         None
+      1747     GROUP_START   E_1747              True             E                0K201-28380A                0K201-28380A         thin
+      1748    GROUP_MEMBER   E_1747              True             E                0K201-28380B                0K201-28380A         thin
+      1749       GROUP_END   E_1747              True             E                0K201-28380B                0K201-28380A         thin
+      1750     GROUP_START   E_1750              True             E                0K201-28390A                0K201-28390A         thin
+      1751    GROUP_MEMBER   E_1750              True             E                0K201-28390B                0K201-28390A         thin
+      1752       GROUP_END   E_1750              True             E                0K201-28390B                0K201-28390A         thin
+      1753      NON_MEMBER   C_1730             False             C                 0K201-33042                 itsOwnGroup         None
+      1754      NON_MEMBER   C_1730             False             C                 0K201-33047                 itsOwnGroup         None
+      1755      NON_MEMBER   C_1730             False             C                 0K201-33047                 itsOwnGroup         None
+      1756      NON_MEMBER   C_1730             False             C                 0K201-33047                 itsOwnGroup         None
+      1757      NON_MEMBER   C_1730             False             C                 0K201-33047                 itsOwnGroup         None
+      1758      NON_MEMBER   C_1730             False             C                 0K201-33047                 itsOwnGroup         None
+      1759      NON_MEMBER   C_1730             False             C                0K201-33061A                 itsOwnGroup         None
+      1760      NON_MEMBER   C_1730             False             C                0K201-33061A                 itsOwnGroup         None
+      1761      NON_MEMBER   C_1730             False             C                0K201-33065A                 itsOwnGroup         None
+      1762      NON_MEMBER   C_1730             False             C                0K201-33065A                 itsOwnGroup         None
+      1763      NON_MEMBER   C_1730             False             C                0K201-33065A                 itsOwnGroup         None
+      1764      NON_MEMBER   C_1730             False             C                0K201-34156A                 itsOwnGroup         None
+      1765      NON_MEMBER   C_1730             False             C                0K201-34156A                 itsOwnGroup         None
+      1766      NON_MEMBER   C_1730             False             C                0K201-34156A                 itsOwnGroup         None
+      1767      NON_MEMBER   C_1730             False             C                0K201-34156A                 itsOwnGroup         None
+      1768      NON_MEMBER   C_1730             False             C                0K201-34156A                 itsOwnGroup         None
+      1769      NON_MEMBER   C_1730             False             C                0K201-41920A                 itsOwnGroup         None
+      1770      NON_MEMBER   C_1730             False             C                0K201-41920A                 itsOwnGroup         None
+      1771      NON_MEMBER   C_1730             False             C                0K201-41920A                 itsOwnGroup         None
+      1772      NON_MEMBER   C_1730             False             C                0K201-41920A                 itsOwnGroup         None
+      1773      NON_MEMBER   C_1730             False             C                0K201-41920A                 itsOwnGroup         None
+      1774      NON_MEMBER   C_1730             False             C                0K201-41920A                 itsOwnGroup         None
+      1775      NON_MEMBER   C_1730             False             C                 0K201-43590                 itsOwnGroup         None
+      1776      NON_MEMBER   C_1730             False             C                 0K201-49686                 itsOwnGroup         None
+      1777      NON_MEMBER   C_1730             False             C               0K201-5858096                 itsOwnGroup         None
+      1778      NON_MEMBER   C_1730             False             C                0K201-67330A                 itsOwnGroup         None
+      1779      NON_MEMBER   C_1730             False             C                 0K201-67483                 itsOwnGroup         None
+      1780      NON_MEMBER   C_1730             False             C                 0K201-76201                 itsOwnGroup         None
+      1781      NON_MEMBER   C_1730             False             C                 0K202-15205                 itsOwnGroup         None
+      1782      NON_MEMBER   C_1730             False             C                0K202-15205A                 itsOwnGroup         None
+      1783      NON_MEMBER   C_1730             False             C                0K202-15205A                 itsOwnGroup         None
+      1784      NON_MEMBER   C_1730             False             C                 0K202-15930                 itsOwnGroup         None
+      1785      NON_MEMBER   C_1730             False             C                 0K202-26150                 itsOwnGroup         None
+      1786      NON_MEMBER   C_1730             False             C                 0K202-26150                 itsOwnGroup         None
+      1787      NON_MEMBER   C_1730             False             C                 0K202-26150                 itsOwnGroup         None
+      1788      NON_MEMBER   C_1730             False             C                 0K202-26150                 itsOwnGroup         None
+      1789      NON_MEMBER   C_1730             False             C                0K202-28156A                 itsOwnGroup         None
+      1790      NON_MEMBER   C_1730             False             C                0K202-67330A                 itsOwnGroup         None
+      1791       GROUP_END   C_1730              True             C                 0K203-11312                 0K201-11312         thin
+      1792      NON_MEMBER                      False                               0K203-11500                 itsOwnGroup         None
+
+
+
+
+
+
+
+     3974      NON_MEMBER                      False                             0K2S1-50C20XX                 itsOwnGroup         None
+      3975     GROUP_START   C_3975              True             C                0K2S1-51150A                0K2S1-51150A         thin
+      3976     GROUP_START   D_3976              True             D                0K2S1-51160A                0K2S1-51160A         thin
+      3977      NON_MEMBER   C_3975             False             C                 0K2S1-51510                 itsOwnGroup         None
+      3978      NON_MEMBER   C_3975             False             C                 0K2S1-51520                 itsOwnGroup         None
+      3979     GROUP_START   E_3979              True             E                0K2S1-52310A                0K2S1-52310A         thin
+      3980      NON_MEMBER   C_3975             False             C                 0K2SA-28700                 itsOwnGroup         None
+      3981      NON_MEMBER   C_3975             False             C                 0K2SA-28700                 itsOwnGroup         None
+      3982      NON_MEMBER   C_3975             False             C                 0K2SA-28700                 itsOwnGroup         None
+      3983      NON_MEMBER   C_3975             False             C                0K2SA-28700A                 itsOwnGroup         None
+      3984      NON_MEMBER   C_3975             False             C                 0K2SA-28900                 itsOwnGroup         None
+      3985      NON_MEMBER   C_3975             False             C                0K2SA-28900A                 itsOwnGroup         None
+      3986     GROUP_START   B_3986              True             B                 0K2SA-34700                 0K2SA-34700         thin
+      3987      NON_MEMBER   B_3986             False             B                 0K2SA-34900                 itsOwnGroup         None
+      3988      NON_MEMBER   B_3986             False             B               0K2SA-50220XX                 itsOwnGroup         None
+      3989      NON_MEMBER   B_3986             False             B                 0K2SA-50311                 itsOwnGroup         None
+      3990      NON_MEMBER   B_3986             False             B                0K2SA-51030C                 itsOwnGroup         None
+      3991     GROUP_START   K_3991              True             K                0K2SA-51040C                0K2SA-51040C         thin
+      3992      NON_MEMBER   B_3986             False             B                 0K2SA-51150                 itsOwnGroup         None
+      3993       GROUP_END   C_3975              True             C                0K2SA-51150A                0K2S1-51150A         thin
+      3994      NON_MEMBER   B_3986             False             B                 0K2SA-51160                 itsOwnGroup         None
+      3995       GROUP_END   D_3976              True             D                0K2SA-51160A                0K2S1-51160A         thin
+      3996      NON_MEMBER   B_3986             False             B                 0K2SA-52310                 itsOwnGroup         None
+      3997       GROUP_END   E_3979              True             E                0K2SA-52310A                0K2S1-52310A         thin
+
+
+      3974      NON_MEMBER                      False                             0K2S1-50C20XX                 itsOwnGroup         None
+      3975     GROUP_START   C_3975              True             C                0K2S1-51150A                0K2S1-51150A         thin
+      3976     GROUP_START   D_3976              True             D                0K2S1-51160A                0K2S1-51160A         thin
+      3977      NON_MEMBER   C_3975             False             C                 0K2S1-51510                 itsOwnGroup         None
+      3978      NON_MEMBER   C_3975             False             C                 0K2S1-51520                 itsOwnGroup         None
+      3979     GROUP_START   E_3979              True             E                0K2S1-52310A                0K2S1-52310A         thin
+      3980      NON_MEMBER   C_3975             False             C                 0K2SA-28700                 itsOwnGroup         None
+      3981      NON_MEMBER   C_3975             False             C                 0K2SA-28700                 itsOwnGroup         None
+      3982      NON_MEMBER   C_3975             False             C                 0K2SA-28700                 itsOwnGroup         None
+      3983      NON_MEMBER   C_3975             False             C                0K2SA-28700A                 itsOwnGroup         None
+      3984      NON_MEMBER   C_3975             False             C                 0K2SA-28900                 itsOwnGroup         None
+      3985      NON_MEMBER   C_3975             False             C                0K2SA-28900A                 itsOwnGroup         None
+      3986     GROUP_START   B_3986              True             B                 0K2SA-34700                 0K2SA-34700         thin
+      3987      NON_MEMBER   B_3986             False             B                 0K2SA-34900                 itsOwnGroup         None
+      3988      NON_MEMBER   B_3986             False             B               0K2SA-50220XX                 itsOwnGroup         None
+      3989      NON_MEMBER   B_3986             False             B                 0K2SA-50311                 itsOwnGroup         None
+      3990      NON_MEMBER   B_3986             False             B                0K2SA-51030C                 itsOwnGroup         None
+      3991     GROUP_START   K_3991              True             K                0K2SA-51040C                0K2SA-51040C         thin
+      3992    GROUP_MEMBER   C_3975              True             C                 0K2SA-51150                0K2S1-51150A         thin
+      3993       GROUP_END   C_3975              True             C                0K2SA-51150A                0K2S1-51150A         thin
+      3994    GROUP_MEMBER   D_3976              True             D                 0K2SA-51160                0K2S1-51160A         thin
+      3995       GROUP_END   D_3976              True             D                0K2SA-51160A                0K2S1-51160A         thin
+      3996    GROUP_MEMBER   E_3979              True             E                 0K2SA-52310                0K2S1-52310A         thin
+      3997       GROUP_END   E_3979              True             E                0K2SA-52310A                0K2S1-52310A         thin
+
+
+
+
+
+
