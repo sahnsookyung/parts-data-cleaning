@@ -12,7 +12,7 @@ def find_root_dir(marker='.git'):
 PROJECT_ROOT = find_root_dir()
 
 # Spreadsheet configuration
-FILE_PATH = os.path.join(PROJECT_ROOT, '260106 New Parts Price ® 관리 호환박스정리 1107 a-q.xlsx')
+FILE_PATH = os.path.join(PROJECT_ROOT, '260126 New Parts Price ® 관리 호환박스정리 1644 a-q.xlsx')
 SHEET_NAME = 'ELBP'
 HEADER_ROW_INDEX = 5
 DATA_START_ROW = 7
